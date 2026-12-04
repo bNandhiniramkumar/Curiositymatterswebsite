@@ -104,7 +104,7 @@ Message:
 
             return redirect('success')
     else:
-        form = ContactForm()
+        form = ContactForm(initial={'project_type': request.GET.get('offer', '')[:100]})
 
     return render(request, 'agency/contact.html', {
         'form': form,
