@@ -87,3 +87,5 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "curiositytechmatters@outlook.com")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or CONTACT_EMAIL)
 EMAIL_TIMEOUT = 10
+
+BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "")

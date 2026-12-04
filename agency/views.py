@@ -1,4 +1,7 @@
+import json
 import logging
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 from smtplib import SMTPException
 
 from django.shortcuts import render, redirect
@@ -44,6 +47,27 @@ def about_view(request):
         'stats': stats
     })
 
+def send_inquiry_notification(email):
+    if not settings.BREVO_API_KEY:
+        return email.send(fail_silently=False)
+
+    payload = {
+        "sender": {"email": email.from_email},
+        "to": [{"email": address} for address in email.to],
+        "replyTo": {"email": email.reply_to[0]},
+        "subject": email.subject,
+        "textContent": email.body,
+    }
+    request = Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "api-key": settings.BREVO_API_KEY},
+        method="POST",
+    )
+    with urlopen(request, timeout=settings.EMAIL_TIMEOUT):
+        pass
+
+
 def contact_view(request):
     page_settings = ContactPageSettings.objects.first()
 
@@ -72,7 +96,9 @@ Message:
                 reply_to=[contact_msg.email],
             )
             try:
-                email.send(fail_silently=False)
+                send_inquiry_notification(email)
+            except HTTPError as error:
+                logger.error("Email provider returned HTTP %s for inquiry %s", error.code, contact_msg.pk)
             except (SMTPException, OSError):
                 logger.error("Notification failed for saved inquiry %s", contact_msg.pk)
 
