@@ -52,11 +52,18 @@
     <span class="inline-block px-3 py-1 rounded-full text-[0.65rem] sm:text-xs font-medium font-mono uppercase tracking-[0.18em]"
           style="background:var(--beige); color:var(--coffee);"
           data-i18n data-en="Our work" data-sv="Vårt arbete">Our work</span>
-    <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight mt-5 sm:mt-6 mb-6 sm:mb-8 break-words" style="color:var(--espresso);"
-        data-i18n data-en="Products we've designed and built" data-sv="Produkter vi har designat och byggt">
-        Products we've designed and built
-    </h1>
-
+    <h1 class="font-serif text-4xl mt-5 mb-6"><span data-i18n data-en="Explore the work" data-sv="Utforska våra projekt">Explore the work</span></h1>
+</div>
+<section id="admissions-demo" class="max-w-3xl mx-auto rounded-3xl border p-6 sm:p-10 mb-12 scroll-mt-28" style="background:var(--cream);border-color:var(--beige)">
+    <p class="text-sm font-semibold"><span data-i18n data-en="Interactive demo · Training institutes" data-sv="Interaktiv demo · Utbildningsanordnare">Interactive demo · Training institutes</span></p>
+    <h2 class="font-serif text-3xl my-3"><span data-i18n data-en="From course search to enquiry" data-sv="Från kurssökning till intresseanmälan">From course search to enquiry</span></h2>
+    <p class="mb-5"><span data-i18n data-en="Try a sample admissions page. Open a course to see what a learner could build and when the group meets." data-sv="Prova en exempelsida för kursanmälan. Öppna en kurs för att se vad deltagaren kan bygga och när gruppen träffas.">Try a sample admissions page. Open a course to see what a learner could build and when the group meets.</span></p>
+    <details class="border-t py-4"><summary class="cursor-pointer font-semibold"><span data-i18n data-en="Web development for beginners" data-sv="Webbutveckling för nybörjare">Web development for beginners</span></summary><p class="mt-2"><span data-i18n data-en="Sample evening group · Build a mobile-friendly page with a contact form." data-sv="Exempel på kvällsgrupp · Bygg en mobilanpassad sida med ett kontaktformulär.">Sample evening group · Build a mobile-friendly page with a contact form.</span></p></details>
+    <details class="border-t py-4"><summary class="cursor-pointer font-semibold"><span data-i18n data-en="Your first Android screen" data-sv="Din första Android-vy">Your first Android screen</span></summary><p class="mt-2"><span data-i18n data-en="Sample weekend group · Build a screen that responds when someone taps a button." data-sv="Exempel på helggrupp · Bygg en vy som reagerar när någon trycker på en knapp.">Sample weekend group · Build a screen that responds when someone taps a button.</span></p></details>
+    <a class="inline-block px-5 py-3 rounded-lg mt-4 text-white bg-[#3d362d]" href="{% url 'contact' %}?offer=Course%20admissions%20page"><span data-i18n data-en="Discuss a page for my institute" data-sv="Prata om en sida för min utbildning">Discuss a page for my institute</span></a>
+</section>
+{% if projects %}
+<div class="text-center max-w-3xl mx-auto mb-8 px-4">
     <!-- Interactive Filter Buttons (horizontal scroll on mobile, wraps centered from sm: up) -->
     <div class="flex gap-2 md:gap-3 text-xs sm:text-sm -mx-4 px-4 sm:mx-0 sm:px-0" id="filter-container">
         <!-- Categories are dynamically passed from views.py -->
@@ -89,23 +96,14 @@
         <div class="p-5 sm:p-6" style="background:#fff;">
             <h3 class="text-base sm:text-lg font-medium break-words" style="color:var(--espresso);">{{ project.title }}</h3>
             <p class="text-sm mt-1" style="color:var(--caramel);">{{ project.category }} · {{ project.year }}</p>
+            <p class="text-sm mt-2">{{ project.description }}</p>
         </div>
-    </div>
-    {% empty %}
-    <!-- This only shows if you have 0 projects in your database -->
-    <div class="col-span-1 md:col-span-2 text-center py-12 sm:py-16 px-4 rounded-2xl reveal"
-         style="color:var(--caramel); border:1px dashed var(--beige);">
-        <p class="text-base sm:text-lg mb-2" data-i18n data-en="No projects have been added yet." data-sv="Inga projekt har lagts till ännu.">
-            No projects have been added yet.
-        </p>
-        <p class="text-sm" data-i18n data-en="Log into the admin panel to start adding your portfolio work."
-           data-sv="Logga in i adminpanelen för att börja lägga till ditt portföljarbete.">
-            Log into the admin panel to start adding your portfolio work.
-        </p>
     </div>
     {% endfor %}
 
 </div>
+
+{% endif %}
 
 <!-- Vanilla JS for Instant Filtering + entrance animation -->
 <script>

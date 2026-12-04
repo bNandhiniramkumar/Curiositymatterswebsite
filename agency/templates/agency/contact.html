@@ -82,8 +82,8 @@
         {% if page_settings.subheading %}
             {{ page_settings.subheading }}
         {% else %}
-            <span data-i18n data-en="Fill out the form and we'll reply within one business day, or reach us directly below." data-sv="Fyll i formuläret så svarar vi inom en arbetsdag, eller kontakta oss direkt nedan.">
-                Fill out the form and we'll reply within one business day, or reach us directly below.
+            <span data-i18n data-en="Tell me who the project is for, what they need to do and any deadline. I’ll follow up by email to discuss scope and pricing." data-sv="Berätta vem projektet är till för, vad de behöver kunna göra och om du har en deadline. Jag följer upp via mejl om omfattning och pris.">
+                Tell me who the project is for, what they need to do and any deadline. I’ll follow up by email to discuss scope and pricing.
             </span>
         {% endif %}
     </p>
@@ -92,7 +92,7 @@
         <div class="space-y-3 text-sm font-medium">
             <div class="contact-row flex items-center gap-3 rounded-lg px-3 py-2.5">
                 <span class="flex items-center justify-center w-8 h-8 rounded-full shrink-0" style="background:var(--beige);">✉️</span>
-                <span style="color:var(--espresso);">{{ page_settings.email_address|default:"curiositytechmatters@outlook.com" }}</span>
+                <a class="underline break-all" href="mailto:{{ page_settings.email_address|default:'curiositytechmatters@outlook.com' }}">{{ page_settings.email_address|default:"curiositytechmatters@outlook.com" }}</a>
             </div>
             <div class="contact-row flex items-center gap-3 rounded-lg px-3 py-2.5">
                 <span class="flex items-center justify-center w-8 h-8 rounded-full shrink-0" style="background:var(--beige);">📞</span>
