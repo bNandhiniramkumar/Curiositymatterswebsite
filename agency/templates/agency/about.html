@@ -35,17 +35,36 @@
               data-i18n data-en="About us" data-sv="Om oss">About us</span>
 
         <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#3d362d] mb-6 sm:mb-8 leading-[1.15] sm:leading-[1.1] break-words"
-            data-i18n data-en="A small studio built on staying curious" data-sv="En liten studio byggd på att förbli nyfiken">
+            data-i18n data-en="A small studio built on staying curious" data-sv="En liten studio med nyfikenheten som drivkraft">
             A small studio built on staying curious
         </h1>
 
         <p class="text-base sm:text-lg md:text-xl text-[#7a7268] max-w-2xl mx-auto leading-relaxed"
-           data-i18n data-en="We started Curiosity Tech Matters because we believe the best products come from teams who keep asking why — not just shipping fast."
-           data-sv="Vi startade Curiosity Tech Matters för att vi tror att de bästa produkterna skapas av team som fortsätter fråga varför — inte bara levererar snabbt.">
-            We started Curiosity Tech Matters because we believe the best products come from teams who keep asking why — not just shipping fast.
+           data-i18n data-en="We start with a question: what do your customers come to you to do? Their answer helps us decide what belongs on the screen, from the first product photo to the final booking button."
+           data-sv="Vi börjar med en fråga: vad vill dina kunder kunna göra hos dig? Svaret hjälper oss att välja vad som ska synas på skärmen, från den första produktbilden till knappen för att boka.">
+            We start with a question: what do your customers come to you to do? Their answer helps us decide what belongs on the screen, from the first product photo to the final booking button.
         </p>
     </div>
 
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-16" aria-labelledby="client-heading">
+        <h2 id="client-heading" class="font-serif text-3xl sm:text-4xl mb-6"
+            data-i18n data-en="What should be easier for your customers?" data-sv="Vad vill du göra enklare för dina kunder?">What should be easier for your customers?</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+            <article class="p-6 rounded-2xl bg-[#f2ece1]">
+                <h3 class="font-serif text-xl mb-3" data-i18n data-en="Turn a product photo into a purchase" data-sv="Från produktbild till köp">Turn a product photo into a purchase</h3>
+                <p data-i18n data-en="If every order starts in your inbox, a storefront can give shoppers one place to see prices, choose a size and check out." data-sv="Om varje beställning börjar i din inkorg kan en webbutik samla priser, storlekar och betalning på ett ställe.">If every order starts in your inbox, a storefront can give shoppers one place to see prices, choose a size and check out.</p>
+            </article>
+            <article class="p-6 rounded-2xl bg-[#f2ece1]">
+                <h3 class="font-serif text-xl mb-3" data-i18n data-en="Make the next booking easier" data-sv="Gör nästa bokning enklare">Make the next booking easier</h3>
+                <p data-i18n data-en="Think about a regular who books the same service every month. What if they could pick a time on their phone while the coffee is brewing?" data-sv="Tänk på en stamkund som bokar samma tjänst varje månad. Tänk om kunden kunde välja en tid i mobilen medan kaffet bryggs?">Think about a regular who books the same service every month. What if they could pick a time on their phone while the coffee is brewing?</p>
+            </article>
+        </div>
+        <p class="mt-7 mb-4" data-i18n data-en="Tell us what a customer tried to do last week and where they got stuck. That’s enough to start a conversation." data-sv="Berätta vad en kund försökte göra förra veckan och var det tog stopp. Det räcker för att börja prata.">Tell us what a customer tried to do last week and where they got stuck. That’s enough to start a conversation.</p>
+        <a href="{% url 'contact' %}" class="inline-block rounded-lg px-5 py-3 font-medium bg-[#3d362d] text-white hover:underline"
+           data-i18n data-en="Talk to us about your project" data-sv="Prata med oss om ditt projekt">Talk to us about your project</a>
+    </section>
+
+    {% if stats %}
     <!-- Metrics Cards (Responsive Grid) -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 md:gap-6 max-w-6xl mx-auto text-center mb-16 sm:mb-20 md:mb-24 px-4 sm:px-6">
         {% for stat in stats %}
@@ -54,16 +73,12 @@
             <h3 class="font-serif text-2xl sm:text-4xl md:text-5xl text-[#3d362d] mb-1.5 sm:mb-3 break-words">{{ stat.value }}</h3>
             <p class="text-[0.6rem] sm:text-xs font-bold text-[#596235] uppercase tracking-wide sm:tracking-widest break-words">{{ stat.label }}</p>
         </div>
-        {% empty %}
-        <div class="col-span-2 md:col-span-4 text-center py-10 sm:py-12 px-4 rounded-2xl sm:rounded-3xl reveal border border-dashed border-[#d1ccc3] bg-[#f2ece1]">
-            <p class="text-sm text-[#7a7268]" data-i18n data-en="No statistics added yet. Log into the admin panel to add them."
-               data-sv="Ingen statistik har lagts till ännu. Logga in i adminpanelen för att lägga till.">
-                No statistics added yet. Log into the admin panel to add them.
-            </p>
-        </div>
         {% endfor %}
     </div>
 
+    {% endif %}
+
+    {% if team %}
     <!-- Meet the Team Section -->
     <div class="text-center mb-10 sm:mb-16 px-4 sm:px-6 reveal">
         <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#3d362d] mb-3 sm:mb-4"
@@ -83,18 +98,9 @@
             <h4 class="text-lg sm:text-xl font-bold text-[#3d362d] mb-1.5 sm:mb-2 group-hover:text-[#596235] transition-colors break-words">{{ member.name }}</h4>
             <p class="text-xs sm:text-sm text-[#7a7268] font-medium tracking-widest uppercase break-words">{{ member.role }}</p>
         </div>
-        {% empty %}
-        <div class="col-span-1 sm:col-span-2 md:col-span-3 text-center py-12 sm:py-16 px-4 rounded-2xl sm:rounded-3xl reveal border border-dashed border-[#d1ccc3] bg-[#f2ece1]">
-            <p class="text-base sm:text-lg font-serif text-[#3d362d] mb-2" data-i18n data-en="No team members added yet." data-sv="Inga teammedlemmar har lagts till ännu.">
-                No team members added yet.
-            </p>
-            <p class="text-sm text-[#7a7268]" data-i18n data-en="Log into the admin panel to add your team members."
-               data-sv="Logga in i adminpanelen för att lägga till dina teammedlemmar.">
-                Log into the admin panel to add your team members.
-            </p>
-        </div>
         {% endfor %}
     </div>
+    {% endif %}
 </div>
 
 <script>
