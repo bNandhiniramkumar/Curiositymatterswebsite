@@ -1,0 +1,40 @@
+{% extends 'agency/base.html' %}
+{% block content %}
+<style>
+    .service-detail > section {
+        margin-block: 1rem;
+        padding: clamp(1.25rem, 4vw, 2rem);
+        border: 1px solid var(--beige);
+        border-radius: 1rem;
+        background: var(--cream);
+    }
+    .service-detail > section:focus-within {
+        outline: 2px solid var(--caramel);
+        outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .service-detail > section {
+            animation: detail-card-enter 420ms ease-out backwards;
+            transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+        }
+        .service-detail > section:nth-of-type(2) { animation-delay: 100ms; }
+        @keyframes detail-card-enter {
+            from { opacity: 0; translate: 0 10px; }
+            to { opacity: 1; translate: 0 0; }
+        }
+        @media (hover: hover) {
+            .service-detail > section:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 18px rgba(74, 51, 36, 0.12);
+            }
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        main.fade-in { animation: none; }
+    }
+</style>
+<section class="service-detail max-w-3xl mx-auto px-4 py-8">
+    <a class="underline" href="{% url 'services' %}" data-i18n data-en="Back to services" data-sv="Tillbaka till tjänster">Back to services</a>
+    {% block service_content %}{% endblock %}
+</section>
+{% endblock %}
