@@ -30,11 +30,7 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .nav-link { position: relative; color: var(--coffee); }
-        .nav-link::after {
-            content: ''; position: absolute; left: 0; bottom: -4px;
-            width: 0; height: 1px; background: var(--copper); transition: 0.3s;
-        }
-        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--caramel); }
 
         /* ---------- Background: drifting dev glyphs ---------- */
         #dev-bg {
