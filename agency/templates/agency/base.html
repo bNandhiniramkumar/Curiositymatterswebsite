@@ -67,6 +67,8 @@
             #dev-bg .glyph, .pulse-dot { animation: none !important; opacity: 0.08 !important; }
         }
 
+        .header-logo { width: 3.5rem; }
+        @media (min-width: 1024px) { .header-logo { width: 4.5rem; } }
         .site-header { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--beige); }
         main, footer { position: relative; z-index: 1; }
         #nav-menu.absolute { max-width: calc(100vw - 3rem); }
@@ -112,7 +114,7 @@
         <img
             src="{% static 'agency/img/brand-logo-transparent.png' %}"
             alt=""
-            class="shrink-0 w-16 lg:w-20 h-auto"
+            class="header-logo shrink-0 h-auto"
         >
 
         <span class="flex flex-col leading-tight">
