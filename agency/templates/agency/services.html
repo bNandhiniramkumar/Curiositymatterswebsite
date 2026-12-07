@@ -1,7 +1,22 @@
 {% extends 'agency/base.html' %}
+{% load static %}
 {% block meta_description %}Explore freelance web and Android development, course admissions pages, digital services and hands-on IT workshops. Choose an offer and discuss your project.{% endblock %}
 {% block content %}
 <style>
+    .services-banner {
+        background: #f9f4e8 center / cover;
+        background-image: linear-gradient(#f9f4e8bd, #f9f4e8f0), url("{% static 'agency/img/img2.png' %}");
+    }
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+        .services-banner { background-attachment: fixed; }
+    }
+    .service-card-media {
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+        border-radius: .75rem;
+        margin-bottom: 1rem;
+    }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -188,7 +203,7 @@
     <circle class="hero-node" cx="165" cy="52" r="6" fill="url(#giltHero)" style="animation-delay:.2s"/>
 </svg>
 
-<div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12 md:mb-16 px-4 reveal">
+<div class="services-banner text-center max-w-5xl mx-auto mb-10 sm:mb-12 md:mb-16 px-4 py-12 sm:py-16 rounded-2xl reveal">
     <span class="px-3 py-1 rounded-full text-[0.65rem] sm:text-xs font-medium font-mono uppercase tracking-[0.18em]"
           style="background:var(--beige); color:var(--coffee);"
           data-i18n data-en="What we offer" data-sv="Vad vi erbjuder">What we offer</span>
@@ -233,15 +248,7 @@
 <!-- Services Grid -->
 <div class="grid sm:grid-cols-2 gap-5 sm:gap-6 max-w-5xl mx-auto px-4">
     <a href="{% url 'web-development' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream); transition-delay:0ms;">
-        <svg class="icon-badge w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="22" cy="22" r="19" fill="var(--beige)"/>
-            <g class="icon-orbit">
-                <circle cx="22" cy="22" r="15.5" fill="none" stroke="var(--copper)" stroke-width="1" stroke-dasharray="2 4" opacity="0.6"/>
-            </g>
-            <path class="icon-bracket-l" d="M13 16 L9 22 L13 28" stroke="var(--espresso)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="icon-bracket-r" d="M31 16 L35 22 L31 28" stroke="var(--espresso)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle class="icon-node" cx="22" cy="22" r="3" fill="var(--caramel)"/>
-        </svg>
+        <img src="{% static 'agency/img/web1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="Web development" data-sv="Webbutveckling">Web development</h3>
         <p class="mb-4 text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
@@ -252,15 +259,7 @@
         <span class="text-sm font-semibold font-mono" style="color:var(--caramel);">From 500kr</span>
     </a>
     <a href="{% url 'app-development' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream); transition-delay:120ms;">
-        <svg class="icon-badge w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="22" cy="22" r="19" fill="var(--beige)"/>
-            <g class="icon-orbit">
-                <circle cx="22" cy="22" r="15.5" fill="none" stroke="var(--copper)" stroke-width="1" stroke-dasharray="2 4" opacity="0.6"/>
-            </g>
-            <rect x="15" y="9" width="14" height="26" rx="3" fill="none" stroke="var(--espresso)" stroke-width="2"/>
-            <rect class="icon-scanline" x="16.5" y="11" width="11" height="1.6" rx="0.8" fill="var(--copper)"/>
-            <circle class="icon-node" cx="22" cy="29.5" r="1.6" fill="var(--caramel)"/>
-        </svg>
+        <img src="{% static 'agency/img/app1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="App development" data-sv="Apputveckling">App development</h3>
         <p class="mb-4 text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
@@ -271,10 +270,7 @@
         <span class="text-sm font-semibold font-mono" style="color:var(--caramel);">From 600kr</span>
     </a>
     <a href="{% url 'online-it-training' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream);">
-        <svg class="icon-badge w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 44 44" aria-hidden="true">
-            <circle cx="22" cy="22" r="19" fill="var(--beige)"/>
-            <path d="M8 18l14-7 14 7-14 7z M13 21v7q9 7 18 0v-7" fill="none" stroke="var(--espresso)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
+        <img src="{% static 'agency/img/it1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="Online IT Training" data-sv="IT-utbildning online">Online IT Training</h3>
         <p class="text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
@@ -283,10 +279,7 @@
         <span class="block mt-4 text-sm font-semibold font-mono" style="color:var(--caramel);" data-i18n data-en="From 499 kr" data-sv="Från 499 kr">From 499 kr</span>
     </a>
     <a href="{% url 'digital-services' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream);">
-        <svg class="icon-badge w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 44 44" aria-hidden="true">
-            <circle cx="22" cy="22" r="19" fill="var(--beige)"/>
-            <path d="M10 12h24v17H10z M22 29v5 M16 34h12 M10 17h24" fill="none" stroke="var(--espresso)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
+        <img src="{% static 'agency/img/Digital1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="Digital Services" data-sv="Digitala tjänster">Digital Services</h3>
         <p class="text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"

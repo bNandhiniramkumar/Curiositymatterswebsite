@@ -8,6 +8,24 @@
         border-radius: 1rem;
         background: var(--cream);
     }
+    .service-detail-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: .75rem;
+        margin-bottom: 1rem;
+    }
+    @media (min-width: 640px) {
+        .service-detail > section:has(> .service-detail-image) {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            align-items: center;
+            gap: clamp(1rem, 3vw, 2rem);
+        }
+        .service-detail-image { margin-bottom: 0; }
+        .service-detail-copy { overflow-wrap: anywhere; }
+    }
     .service-detail > section:focus-within {
         outline: 2px solid var(--caramel);
         outline-offset: 2px;

@@ -1,4 +1,5 @@
 {% extends 'agency/base.html' %}
+{% load static %}
 
 {% block content %}
 <!-- ============ THEME STYLES ============ -->
@@ -8,52 +9,63 @@
     .studio-wrap { font-family: 'Work Sans', sans-serif; color: #3b2a1e; overflow-x: hidden; }
     .studio-wrap h1, .studio-wrap h2, .studio-wrap h3 { font-family: 'Fraunces', serif; }
 
-    /* ---- animated hero blob ---- */
-    .hero-blob {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        overflow: hidden;
-        pointer-events: none;
+    .studio-hero {
+        background: #f9f4e8 linear-gradient(90deg, #f9f4e8f5, #f9f4e8bb) center / cover;
+        background-image: linear-gradient(90deg, #f9f4e8f5, #f9f4e899), url("{% static 'agency/img/home.png' %}");
+        border: 1px solid #d7c9ad;
     }
-    .hero-blob span {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(70px);
-        opacity: 0.55;
-        animation: driftBlob 16s ease-in-out infinite;
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+        .studio-hero { background-attachment: fixed; }
     }
-    .hero-blob span.b1 {
-        width: 260px; height: 260px;
-        top: -80px; left: 4%;
-        background: radial-gradient(circle at 30% 30%, #c99a5f, #a9773f 70%);
-        animation-delay: 0s;
+    .studio-hero h1 {
+        font-size: clamp(2.5rem, 5.2vw, 5.25rem);
+        line-height: 1.02;
+        letter-spacing: -0.055em;
     }
-    .hero-blob span.b2 {
-        width: 200px; height: 200px;
-        top: 40px; right: 2%;
-        background: radial-gradient(circle at 60% 40%, #6b4a30, #4a3220 75%);
-        opacity: 0.35;
-        animation-delay: -6s;
+    .studio-hero .cta-btn:focus-visible,
+    .workbench a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
     }
-    @media (min-width: 768px) {
-        .hero-blob span.b1 { width: 420px; height: 420px; top: -120px; left: 8%; }
-        .hero-blob span.b2 { width: 320px; height: 320px; top: 60px; right: 6%; }
+    .workbench {
+        width: 100%;
+        border: 1px solid #53604b;
+        border-radius: 1rem;
+        padding: clamp(1rem, 3vw, 2rem);
+        color: #fff3d7;
+        background-color: #263327;
+        background-image:
+            linear-gradient(#fff3d71a 1px, transparent 1px),
+            linear-gradient(90deg, #fff3d71a 1px, transparent 1px);
+        background-size: 24px 24px;
+        box-shadow: 0 8px 0 #d7c9ad;
     }
-    @keyframes driftBlob {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        33% { transform: translate(20px, 25px) scale(1.08); }
-        66% { transform: translate(-15px, -10px) scale(0.95); }
+    .workbench-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
     }
-
-    /* ---- grain texture overlay for warmth ---- */
-    .grain-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        opacity: 0.05;
-        pointer-events: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    .workbench-links a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: .4em;
+        padding: .65rem;
+        border: 1px solid #a7ae95;
+        border-radius: .4rem;
+        background: #263327;
+        font-size: .8rem;
+    }
+    .workbench-links a:hover,
+    .workbench-links a:focus-visible {
+        background: #fff3d7;
+        color: #263327;
+    }
+    @media (max-width: 375px) {
+        .workbench-links { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 1024px) {
+        .workbench { flex: 0 0 42%; }
     }
 
     /* ---- scroll reveal ---- */
@@ -283,7 +295,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .hero-blob span, .reveal, .brown-card, .project-card img, .cta-btn,
+        .reveal, .brown-card, .project-card img, .cta-btn,
         .icon-radar-sweep, .icon-bar, .icon-orbit-a, .icon-orbit-b, .icon-sun-rays, .arrow-nudge,
         .robot-bob, .eye-blink, .antenna-pulse, .cursor-blink, .mini-gear-spin, .held-gear-spin,
         .float-icon-a, .float-icon-b, .float-icon-c, .browser-bar, .robot-shadow {
@@ -298,33 +310,36 @@
 <div class="studio-wrap">
 
 <!-- Dynamic Hero Section -->
-<div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#f4ecdd] mb-14 sm:mb-20 md:mb-24">
-    <div class="hero-blob"><span class="b1"></span><span class="b2"></span></div>
-    <div class="grain-overlay"></div>
-
+<div class="studio-hero rounded-2xl sm:rounded-3xl mb-14 sm:mb-20 md:mb-24">
     <div class="relative z-10 max-w-6xl mx-auto pt-10 sm:pt-16 md:pt-24 pb-10 sm:pb-16 md:pb-20 px-4 sm:px-6">
-        <div class="flex flex-col-reverse lg:flex-row items-center gap-8 sm:gap-10 lg:gap-6">
+        <div class="flex flex-col lg:flex-row items-center gap-8 sm:gap-10 lg:gap-6">
 
             <!-- Text column -->
             <div class="flex-1 text-center lg:text-left min-w-0">
                 <!-- If default text is used, provide translation tags, otherwise let the DB content render -->
                 <span class="bg-[#e4d5b7] px-3.5 sm:px-4 py-1.5 rounded-full text-[0.65rem] sm:text-xs font-semibold text-[#5c4030] tracking-widest uppercase inline-block"
-                      {% if not hero.tagline %}data-i18n data-en="Freelance development & training" data-sv="Frilansutveckling och utbildning"{% endif %}>
-                    {{ hero.tagline|default:"Freelance development & training" }}
+                      {% if not hero.tagline %}data-i18n data-en="Digital Product Studio" data-sv="Digital produktstudio"{% endif %}>
+                    {{ hero.tagline|default:"Digital Product Studio" }}
                 </span>
 
-          <h1
-    class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight mt-6 sm:mt-8 mb-4 sm:mb-6 text-[#3b2a1e] leading-tight md:leading-tight break-words"
-    >
-    <span {% if not hero.main_headline %}data-i18n data-en="Websites, Android apps and" data-sv="Webbplatser, Android-appar och"{% endif %}>{{ hero.main_headline|default:"Websites, Android apps and" }}</span>
-    <span class="italic text-[#8a4b23]">
-        <span {% if not hero.highlighted_word %}data-i18n data-en="hands-on IT training." data-sv="praktisk IT-utbildning."{% endif %}>{{ hero.highlighted_word|default:"hands-on IT training." }}</span>
-    </span>
-</h1>
+                <h1 class="font-normal mt-6 sm:mt-8 mb-4 sm:mb-6 break-words">
+                    {% if hero.main_headline %}
+                        {{ hero.main_headline }}
+                    {% else %}
+                        <span data-i18n data-en="We build websites and Android apps that" data-sv="Vi bygger webbplatser och Android-appar som">We build websites and Android apps that</span>
+                    {% endif %}
+                    <span class="italic text-[#8a4b23]">
+                        {% if hero.highlighted_word %}
+                            {{ hero.highlighted_word }}
+                        {% else %}
+                            <span data-i18n data-en="matter." data-sv="spelar roll.">matter.</span>
+                        {% endif %}
+                    </span>
+                </h1>
 
                 <p class="text-[#6d5a47] text-base sm:text-lg md:text-xl mb-8 sm:mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
-                   {% if not hero.description %}data-i18n data-en="I build admissions pages for institutes, websites for local businesses and Android features for agencies. I also teach practical workshops where students finish a small project." data-sv="Jag bygger kurssidor för utbildare, webbplatser för lokala företag och Android-funktioner för byråer. Jag håller också praktiska workshoppar där deltagarna slutför ett litet projekt."{% endif %}>
-                    {{ hero.description|default:"I build admissions pages for institutes, websites for local businesses and Android features for agencies. I also teach practical workshops where students finish a small project." }}
+                   {% if not hero.description %}data-i18n data-en="We partner with forward-thinking teams to craft exceptional web and mobile experiences. No templates, just tailored solutions driven by curiosity." data-sv="Vi samarbetar med framåtblickande team för att skapa exceptionella webb- och mobila upplevelser. Inga mallar, bara skräddarsydda lösningar drivna av nyfikenhet."{% endif %}>
+                    {{ hero.description|default:"We partner with forward-thinking teams to craft exceptional web and mobile experiences. No templates, just tailored solutions driven by curiosity." }}
                 </p>
 
                 <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4">
@@ -337,11 +352,10 @@
                         {{ hero.secondary_button|default:"View our work" }}
                     </a>
                 </div>
-                <a class="inline-block mt-5" href="{% url 'services' %}#offers" data-i18n data-en="Explore projects and workshops" data-sv="Se projekt och workshoppar">Explore projects and workshops</a>
             </div>
 
             <!-- Animated dev-robot illustration column -->
-            <div class="flex-1 flex justify-center lg:justify-end w-full">
+            <div class="workbench">
                 <svg class="robot-illustration" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a friendly robot building websites and apps">
                     <defs>
                         <linearGradient id="robotBodyGrad" x1="0" y1="0" x2="1" y2="1">
@@ -430,6 +444,16 @@
                         <rect x="168" y="104" width="12" height="14" rx="3" fill="#f4d99b" class="eye-blink"/>
                     </g>
                 </svg>
+                <div class="workbench-links font-mono">
+                    <a href="{% url 'web-development' %}">
+                        <span data-i18n data-en="Web development" data-sv="Webbutveckling">Web development</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    <a href="{% url 'app-development' %}">
+                        <span data-i18n data-en="App development" data-sv="Apputveckling">App development</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                </div>
             </div>
 
         </div>
@@ -557,6 +581,8 @@
 {% else %}
 <section class="rounded-3xl bg-[#f2ece1] p-8 sm:p-12 mb-8"><h2 class="font-serif text-3xl mb-3"><span data-i18n data-en="See how a course page works" data-sv="Se hur en kurssida fungerar">See how a course page works</span></h2><p><span data-i18n data-en="Explore two sample courses and see the information a prospective student can find before making an enquiry." data-sv="Utforska två exempelkurser och se vilken information en blivande deltagare kan hitta före en intresseanmälan.">Explore two sample courses and see the information a prospective student can find before making an enquiry.</span></p><a class="inline-block mt-4 font-semibold" href="{% url 'work' %}#admissions-demo"><span data-i18n data-en="Try the admissions demo" data-sv="Prova kursdemonstrationen">Try the admissions demo</span></a></section>
 {% endif %}
+</div>
+
 <script>
     (function () {
         var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

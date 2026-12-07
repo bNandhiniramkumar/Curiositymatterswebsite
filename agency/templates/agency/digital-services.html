@@ -1,13 +1,22 @@
 {% extends 'agency/service_detail.html' %}
+{% load static %}
 {% block meta_description %}Explore the digital side of Curiosity Tech Matters and connect with the studio through its YouTube channel and Instagram profile for updates on its work.{% endblock %}
 {% block service_content %}
     <h1 class="font-serif text-4xl my-8" data-i18n data-en="Digital Services" data-sv="Digitala tjänster">Digital Services</h1>
     <section class="border-t py-6" style="border-color:var(--beige)">
-        <h2 class="font-serif text-2xl mb-2" data-i18n data-en="YouTube" data-sv="YouTube">YouTube</h2>
-        <a class="font-semibold" href="https://www.youtube.com/@curiosity_matters" data-i18n data-en="Visit the Curiosity Matters channel on YouTube" data-sv="Besök Curiosity Matters på YouTube">Visit the Curiosity Matters channel on YouTube</a>
+        <img src="{% static 'agency/img/digital2.jpg' %}" alt="" class="service-detail-image"
+             loading="lazy" decoding="async">
+        <div class="service-detail-copy">
+            <h2 class="font-serif text-2xl mb-2" data-i18n data-en="YouTube" data-sv="YouTube">YouTube</h2>
+            <a class="font-semibold" href="https://www.youtube.com/@curiosity_matters" data-i18n data-en="Visit the Curiosity Matters channel on YouTube" data-sv="Besök Curiosity Matters på YouTube">Visit the Curiosity Matters channel on YouTube</a>
+        </div>
     </section>
     <section class="border-t py-6" style="border-color:var(--beige)">
-        <h2 class="font-serif text-2xl mb-2" data-i18n data-en="Instagram" data-sv="Instagram">Instagram</h2>
-        <a class="font-semibold" href="https://www.instagram.com/curiosity.matters.ig/" data-i18n data-en="Follow Curiosity Matters on Instagram" data-sv="Följ Curiosity Matters på Instagram">Follow Curiosity Matters on Instagram</a>
+        <img src="{% static 'agency/img/digital3.jpg' %}" alt="" class="service-detail-image"
+             loading="lazy" decoding="async">
+        <div class="service-detail-copy">
+            <h2 class="font-serif text-2xl mb-2" data-i18n data-en="Instagram" data-sv="Instagram">Instagram</h2>
+            <a class="font-semibold" href="https://www.instagram.com/curiosity.matters.ig/" data-i18n data-en="Follow Curiosity Matters on Instagram" data-sv="Följ Curiosity Matters på Instagram">Follow Curiosity Matters on Instagram</a>
+        </div>
     </section>
 {% endblock %}

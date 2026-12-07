@@ -1,13 +1,22 @@
 {% extends 'agency/service_detail.html' %}
+{% load static %}
 {% block meta_description %}Explore Android, iOS and cross-platform app development for bookings, customer profiles and orders. Discuss a mobile feature or a new app for your business.{% endblock %}
 {% block service_content %}
     <h1 class="font-serif text-4xl my-8" data-i18n data-en="App development" data-sv="Apputveckling">App development</h1>
     <section class="border-t py-6" style="border-color:var(--beige)">
-        <h2 class="font-serif text-2xl mb-2" data-i18n data-en="iOS and Android apps" data-sv="Appar för iOS och Android">iOS and Android apps</h2>
-        <p data-i18n data-en="Plan mobile screens and navigation around tasks such as booking appointments, viewing orders, or managing a profile." data-sv="Utforma mobilvyer och navigering för att boka tider, se beställningar eller hantera en profil.">Plan mobile screens and navigation around tasks such as booking appointments, viewing orders, or managing a profile.</p>
+        <img src="{% static 'agency/img/app2.jpg' %}" alt="" class="service-detail-image"
+             loading="lazy" decoding="async">
+        <div class="service-detail-copy">
+            <h2 class="font-serif text-2xl mb-2" data-i18n data-en="iOS and Android apps" data-sv="Appar för iOS och Android">iOS and Android apps</h2>
+            <p data-i18n data-en="Plan mobile screens and navigation around tasks such as booking appointments, viewing orders, or managing a profile." data-sv="Utforma mobilvyer och navigering för att boka tider, se beställningar eller hantera en profil.">Plan mobile screens and navigation around tasks such as booking appointments, viewing orders, or managing a profile.</p>
+        </div>
     </section>
     <section class="border-t py-6" style="border-color:var(--beige)">
-        <h2 class="font-serif text-2xl mb-2" data-i18n data-en="Cross-platform development" data-sv="Plattformsoberoende utveckling">Cross-platform development</h2>
-        <p data-i18n data-en="Share application logic across iOS and Android while adapting the interface to each platform." data-sv="Dela applogik mellan iOS och Android och anpassa gränssnittet till varje plattform.">Share application logic across iOS and Android while adapting the interface to each platform.</p>
+        <img src="{% static 'agency/img/app3.jpg' %}" alt="" class="service-detail-image"
+             loading="lazy" decoding="async">
+        <div class="service-detail-copy">
+            <h2 class="font-serif text-2xl mb-2" data-i18n data-en="Cross-platform development" data-sv="Plattformsoberoende utveckling">Cross-platform development</h2>
+            <p data-i18n data-en="Share application logic across iOS and Android while adapting the interface to each platform." data-sv="Dela applogik mellan iOS och Android och anpassa gränssnittet till varje plattform.">Share application logic across iOS and Android while adapting the interface to each platform.</p>
+        </div>
     </section>
 {% endblock %}

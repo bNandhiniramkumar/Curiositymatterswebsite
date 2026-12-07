@@ -1,8 +1,14 @@
 {% extends 'agency/base.html' %}
+{% load static %}
 {% block meta_description %}Meet Curiosity Tech Matters and learn how the studio approaches online shops, mobile booking and practical digital projects for small businesses and institutes.{% endblock %}
 
 {% block content %}
 <style>
+    .about-banner {
+        background: #fcfaf5 linear-gradient(#fcfaf5ad, #fcfaf5ed) center / cover;
+        background-image: linear-gradient(#fcfaf5ad, #fcfaf5ed), url("{% static 'agency/img/About.jpg' %}");
+    }
+
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -31,7 +37,7 @@
 
 <div class="relative bg-[#fcfaf5] text-[#3d362d] pb-10 sm:pb-12 overflow-x-hidden">
     <!-- Hero / Studio Intro Section -->
-    <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-16 md:mb-20 px-4 sm:px-6 reveal pt-6 sm:pt-8 md:pt-12">
+    <div class="about-banner text-center max-w-6xl mx-auto mb-12 sm:mb-16 md:mb-20 px-4 sm:px-6 py-12 sm:py-16 md:py-24 rounded-2xl reveal">
         <span class="float-badge inline-block px-3.5 sm:px-4 py-1.5 rounded-full bg-[#e8e2d4] text-[#596235] text-[0.65rem] sm:text-xs font-bold tracking-[0.2em] uppercase mb-6 sm:mb-8"
               data-i18n data-en="About us" data-sv="Om oss">About us</span>
 
