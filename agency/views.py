@@ -23,9 +23,7 @@ def home_view(request):
     return render(request, 'agency/home.html', {
         'hero': hero,
         'propositions': propositions,
-        'featured_projects': featured_projects,
-        'team': TeamMember.objects.all(),
-        'stats': Stat.objects.all()
+        'featured_projects': featured_projects
     })
 
 def services_view(request):

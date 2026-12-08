@@ -129,9 +129,10 @@
 
         <!-- CENTER: Desktop Navigation (flex-1 prevents overflow) -->
         <nav id="nav-menu" class="hidden md:flex flex-1 justify-center space-x-4 lg:space-x-8 xl:space-x-10 text-[10px] lg:text-xs xl:text-sm font-medium uppercase tracking-wider mx-2 lg:mx-4">
-            <a href="/" class="nav-link" data-i18n data-en="Home &amp; About" data-sv="Hem och om oss">Home &amp; About</a>
+            <a href="/" class="nav-link" data-i18n data-en="Home" data-sv="Hem">Home</a>
             <a href="{% url 'services' %}" class="nav-link" data-i18n data-en="Services" data-sv="Tjänster">Services</a>
             <a href="{% url 'work' %}" class="nav-link" data-i18n data-en="Work" data-sv="Arbete">Work</a>
+            <a href="{% url 'about' %}" class="nav-link" data-i18n data-en="About" data-sv="Om oss">About</a>
             
             <!-- Mobile Only: Contact us inside the menu -->
             <a href="{% url 'contact' %}" class="md:hidden mt-2 px-4 py-2.5 rounded-lg text-xs font-medium text-center w-full" style="background:var(--espresso); color:var(--cream);" data-i18n data-en="Contact us" data-sv="Kontakta oss">
