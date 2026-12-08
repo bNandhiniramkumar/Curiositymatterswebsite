@@ -2,6 +2,15 @@
 {% load static %}
 {% block meta_description %}Explore online IT training in data analytics and Python full-stack development. Ask about a beginner demo class, hands-on workshops and upcoming course dates.{% endblock %}
 {% block service_content %}
+<style>
+    .course-syllabi { grid-column: 1 / -1; margin-top: 1rem; }
+    .course-syllabus { border-top: 1px solid var(--beige); padding: .85rem 0; }
+    .course-syllabus summary { cursor: pointer; font-weight: 600; }
+    .course-syllabus summary:focus-visible { outline: 2px solid var(--caramel); outline-offset: 4px; }
+    .course-syllabus ol { list-style: decimal; padding-left: 1.5rem; }
+    .course-syllabus li { margin-top: .65rem; }
+    .course-project { margin-top: 1rem; padding: .75rem 1rem; background: var(--beige); border-radius: .5rem; }
+</style>
     <h1 class="font-serif text-4xl my-8" data-i18n data-en="Online IT Training" data-sv="IT-utbildning online">Online IT Training</h1>
     <section class="border-t py-6" style="border-color:var(--beige)">
         <img src="{% static 'agency/img/it2.jpg' %}" alt="" class="service-detail-image"
@@ -10,6 +19,33 @@
             <h2 class="font-serif text-2xl mb-2" data-i18n data-en="Data analytics" data-sv="Dataanalys">Data analytics</h2>
             <p data-i18n data-en="Practice cleaning datasets, querying them with SQL, and presenting findings in charts." data-sv="Öva på att rensa datamängder, ställa frågor med SQL och presentera resultat i diagram.">Practice cleaning datasets, querying them with SQL, and presenting findings in charts.</p>
         </div>
+        <div class="course-syllabi">
+            <h3 class="font-serif text-xl mb-2" data-i18n data-en="Course Syllabus" data-sv="Kursplan">Course Syllabus</h3>
+            <details class="course-syllabus">
+                <summary data-i18n data-en="Data Analytics Fundamentals" data-sv="Grunder i dataanalys">Data Analytics Fundamentals</summary>
+                <ol>
+                    <li data-i18n data-en="Advanced Excel: clean data, use lookup formulas and summarize results with pivot tables." data-sv="Avancerad Excel: rensa data, använd uppslagsformler och sammanfatta resultat med pivottabeller.">Advanced Excel: clean data, use lookup formulas and summarize results with pivot tables.</li>
+                    <li data-i18n data-en="Basic Python: work with variables, lists, loops, functions and CSV files." data-sv="Grundläggande Python: arbeta med variabler, listor, loopar, funktioner och CSV-filer.">Basic Python: work with variables, lists, loops, functions and CSV files.</li>
+                    <li data-i18n data-en="SQL concepts: filter, group and join tables with SELECT, WHERE, GROUP BY and JOIN." data-sv="Grundläggande SQL: filtrera, gruppera och koppla ihop tabeller med SELECT, WHERE, GROUP BY och JOIN.">SQL concepts: filter, group and join tables with SELECT, WHERE, GROUP BY and JOIN.</li>
+                    <li data-i18n data-en="NumPy and pandas: work with arrays and DataFrames, handle missing values and summarize datasets." data-sv="NumPy och pandas: arbeta med arrayer och DataFrames, hantera saknade värden och sammanfatta data.">NumPy and pandas: work with arrays and DataFrames, handle missing values and summarize datasets.</li>
+                    <li data-i18n data-en="Power BI and Tableau: build basic reports with charts, filters and key metrics." data-sv="Power BI och Tableau: bygg enkla rapporter med diagram, filter och nyckeltal.">Power BI and Tableau: build basic reports with charts, filters and key metrics.</li>
+                    <li data-i18n data-en="AI tools: explain formulas and draft queries, then check the answers against the source data." data-sv="AI-verktyg: förklara formler och ta fram frågor. Kontrollera svaren mot källdatan.">AI tools: explain formulas and draft queries, then check the answers against the source data.</li>
+                </ol>
+                <p class="course-project" data-i18n data-en="Final project: clean a sample sales dataset and present your findings in a dashboard." data-sv="Slutprojekt: rensa exempeldata om försäljning och presentera resultaten i en instrumentpanel.">Final project: clean a sample sales dataset and present your findings in a dashboard.</p>
+            </details>
+            <details class="course-syllabus">
+                <summary data-i18n data-en="Advanced Data Analytics" data-sv="Avancerad dataanalys">Advanced Data Analytics</summary>
+                <ol>
+                    <li data-i18n data-en="Advanced Excel and Power Query: combine source files and build repeatable transformations." data-sv="Avancerad Excel och Power Query: kombinera källfiler och bygg återanvändbara omvandlingar.">Advanced Excel and Power Query: combine source files and build repeatable transformations.</li>
+                    <li data-i18n data-en="Python libraries: use NumPy, pandas and visualization libraries to build and validate a reproducible workflow." data-sv="Pythonbibliotek: använd NumPy, pandas och visualiseringsbibliotek för att bygga och validera ett reproducerbart arbetsflöde.">Python libraries: use NumPy, pandas and visualization libraries to build and validate a reproducible workflow.</li>
+                    <li data-i18n data-en="MySQL: use subqueries, common table expressions and window functions to analyze trends." data-sv="MySQL: använd underfrågor, gemensamma tabelluttryck och fönsterfunktioner för att analysera trender.">MySQL: use subqueries, common table expressions and window functions to analyze trends.</li>
+                    <li data-i18n data-en="Machine learning: train regression and classification models, explore clustering and evaluate model performance." data-sv="Maskininlärning: träna regressions- och klassificeringsmodeller, utforska klustring och utvärdera modellernas prestanda.">Machine learning: train regression and classification models, explore clustering and evaluate model performance.</li>
+                    <li data-i18n data-en="Power BI and Tableau: create DAX measures, calculated fields and interactive dashboards." data-sv="Power BI och Tableau: skapa DAX-mått, beräknade fält och interaktiva instrumentpaneler.">Power BI and Tableau: create DAX measures, calculated fields and interactive dashboards.</li>
+                    <li data-i18n data-en="AI tools: draft analysis code and document assumptions. Verify generated queries and conclusions." data-sv="AI-verktyg: ta fram utkast till analyskod och dokumentera antaganden. Verifiera genererade frågor och slutsatser.">AI tools: draft analysis code and document assumptions. Verify generated queries and conclusions.</li>
+                </ol>
+                <p class="course-project" data-i18n data-en="Final project: evaluate a predictive model and explain its results and limitations in a dashboard." data-sv="Slutprojekt: utvärdera en prediktiv modell och visa resultat och begränsningar i en instrumentpanel.">Final project: evaluate a predictive model and explain its results and limitations in a dashboard.</p>
+            </details>
+        </div>
     </section>
     <section class="border-t py-6" style="border-color:var(--beige)">
         <img src="{% static 'agency/img/it3.jpg' %}" alt="" class="service-detail-image"
@@ -17,6 +53,21 @@
         <div class="service-detail-copy">
             <h2 class="font-serif text-2xl mb-2" data-i18n data-en="Python full-stack development" data-sv="Fullstackutveckling med Python">Python full-stack development</h2>
             <p data-i18n data-en="Build a web application from its HTML forms to its Django views and database." data-sv="Bygg en webbapplikation från HTML-formulär till Django-vyer och databas.">Build a web application from its HTML forms to its Django views and database.</p>
+        </div>
+        <div class="course-syllabi">
+            <h3 class="font-serif text-xl mb-2" data-i18n data-en="Course Syllabus" data-sv="Kursplan">Course Syllabus</h3>
+            <details class="course-syllabus">
+                <summary data-i18n data-en="View Python Full-Stack Syllabus" data-sv="Visa kursplan för Python-fullstack">View Python Full-Stack Syllabus</summary>
+                <ol>
+                    <li data-i18n data-en="HTML, CSS and JavaScript: build responsive pages, validate forms and make API requests." data-sv="HTML, CSS och JavaScript: bygg responsiva sidor, validera formulär och gör API-anrop.">HTML, CSS and JavaScript: build responsive pages, validate forms and make API requests.</li>
+                    <li data-i18n data-en="React: build reusable components and work with props, state, hooks and API data." data-sv="React: bygg återanvändbara komponenter och arbeta med props, tillstånd, hooks och API-data.">React: build reusable components and work with props, state, hooks and API data.</li>
+                    <li data-i18n data-en="Python and libraries: use functions, classes, virtual environments and packages for HTTP requests and testing." data-sv="Python och bibliotek: använd funktioner, klasser, virtuella miljöer och paket för HTTP-anrop och testning.">Python and libraries: use functions, classes, virtual environments and packages for HTTP requests and testing.</li>
+                    <li data-i18n data-en="Django: build routes, views, forms and APIs, and connect a React frontend." data-sv="Django: bygg URL-rutter, vyer, formulär och API:er och anslut ett React-gränssnitt.">Django: build routes, views, forms and APIs, and connect a React frontend.</li>
+                    <li data-i18n data-en="SQL: design relational tables, query data, and connect a database through Django models and migrations." data-sv="SQL: designa relationstabeller, ställ frågor mot databasen och anslut den med Django-modeller och migreringar.">SQL: design relational tables, query data, and connect a database through Django models and migrations.</li>
+                    <li data-i18n data-en="Cloud deployment: deploy a Django application using a platform such as Render. Configure environment variables and static files." data-sv="Molndistribution: driftsätt en Django-app på en plattform som Render. Konfigurera miljövariabler och statiska filer.">Cloud deployment: deploy a Django application using a platform such as Render. Configure environment variables and static files.</li>
+                </ol>
+                <p class="course-project" data-i18n data-en="Final project: build and deploy a course enquiry app with React, Django and a SQL database." data-sv="Slutprojekt: bygg och driftsätt en app för kursförfrågningar med React, Django och en SQL-databas.">Final project: build and deploy a course enquiry app with React, Django and a SQL database.</p>
+            </details>
         </div>
     </section>
     <section class="border-t py-6" style="border-color:var(--beige)">
