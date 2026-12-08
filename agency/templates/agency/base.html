@@ -129,14 +129,13 @@
 
         <!-- CENTER: Desktop Navigation (flex-1 prevents overflow) -->
         <nav id="nav-menu" class="hidden md:flex flex-1 justify-center space-x-4 lg:space-x-8 xl:space-x-10 text-[10px] lg:text-xs xl:text-sm font-medium uppercase tracking-wider mx-2 lg:mx-4">
-            <a href="/" class="nav-link" data-i18n data-en="Home" data-sv="Hem">Home</a>
+            <a href="/" class="nav-link" data-i18n data-en="Home &amp; About" data-sv="Hem och om oss">Home &amp; About</a>
             <a href="{% url 'services' %}" class="nav-link" data-i18n data-en="Services" data-sv="Tjänster">Services</a>
             <a href="{% url 'work' %}" class="nav-link" data-i18n data-en="Work" data-sv="Arbete">Work</a>
-            <a href="{% url 'about' %}" class="nav-link" data-i18n data-en="About" data-sv="Om oss">About</a>
             
-            <!-- Mobile Only: Get a quote inside the menu -->
-            <a href="{% url 'contact' %}" class="md:hidden mt-2 px-4 py-2.5 rounded-lg text-xs font-medium text-center w-full" style="background:var(--espresso); color:var(--cream);" data-i18n data-en="Get a quote" data-sv="Få en offert">
-                Get a quote
+            <!-- Mobile Only: Contact us inside the menu -->
+            <a href="{% url 'contact' %}" class="md:hidden mt-2 px-4 py-2.5 rounded-lg text-xs font-medium text-center w-full" style="background:var(--espresso); color:var(--cream);" data-i18n data-en="Contact us" data-sv="Kontakta oss">
+                Contact us
             </a>
 
             <!-- Mobile Only: Language Toggle inside menu -->
@@ -161,15 +160,15 @@
                 <span id="lang-label-alt" class="font-mono tracking-wide opacity-50">SV</span>
             </button>
 
-            <a href="{% url 'contact' %}" class="px-3 lg:px-5 xl:px-6 py-2 xl:py-3 rounded-lg xl:rounded-xl text-[11px] lg:text-xs xl:text-sm font-medium transition-all hover:scale-[1.05] whitespace-nowrap" style="background:var(--espresso); color:var(--cream);" data-i18n data-en="Get a quote" data-sv="Få en offert">
-                Get a quote
+            <a href="{% url 'contact' %}" class="px-3 lg:px-5 xl:px-6 py-2 xl:py-3 rounded-lg xl:rounded-xl text-[11px] lg:text-xs xl:text-sm font-medium transition-all hover:scale-[1.05] whitespace-nowrap" style="background:var(--espresso); color:var(--cream);" data-i18n data-en="Contact us" data-sv="Kontakta oss">
+                Contact us
             </a>
         </div>
 
         <!-- RIGHT: Mobile Nav Controls -->
         <div class="md:hidden flex shrink-0 justify-end items-center gap-2">
-            <a href="{% url 'contact' %}" class="hidden min-[375px]:inline-flex px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap" style="background:var(--espresso); color:var(--cream);" data-i18n data-en="Get a quote" data-sv="Få en offert">
-                Get a quote
+            <a href="{% url 'contact' %}" class="hidden min-[375px]:inline-flex px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap" style="background:var(--espresso); color:var(--cream);" data-i18n data-en="Contact us" data-sv="Kontakta oss">
+                Contact us
             </a>
             <button id="menu-toggle" class="text-2xl leading-none px-1" style="color:var(--coffee)">☰</button>
         </div>
@@ -187,8 +186,6 @@
         <div class="font-mono tracking-wide text-xs sm:text-sm break-words">© 2026 Curiosity Tech Matters</div>
         <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:gap-x-8">
             <a href="mailto:curiositytechmatters@outlook.com" class="hover:opacity-70 transition font-mono text-xs sm:text-sm break-all" style="color:var(--coffee)">curiositytechmatters@outlook.com</a>
-            <a href="https://www.youtube.com/@curiosity_matters" class="hover:opacity-70 transition" style="color:var(--coffee)">YouTube</a>
-            <a href="https://www.instagram.com/curiosity.matters.ig/" class="hover:opacity-70 transition" style="color:var(--coffee)">Instagram</a>
         </div>
     </footer>
 

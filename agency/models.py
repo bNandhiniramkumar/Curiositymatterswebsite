@@ -129,7 +129,7 @@ class ContactPageSettings(models.Model):
     )
     location = models.CharField(
         max_length=100,
-        default="Mumbai, India"
+        default="Stockholm, Göteborg"
     )
 
     class Meta:

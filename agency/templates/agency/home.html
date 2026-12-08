@@ -22,8 +22,7 @@
         line-height: 1.02;
         letter-spacing: -0.055em;
     }
-    .studio-hero .cta-btn:focus-visible,
-    .workbench a:focus-visible {
+    .studio-hero .cta-btn:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 4px;
     }
@@ -39,30 +38,6 @@
             linear-gradient(90deg, #fff3d71a 1px, transparent 1px);
         background-size: 24px 24px;
         box-shadow: 0 8px 0 #d7c9ad;
-    }
-    .workbench-links {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: .5rem;
-    }
-    .workbench-links a {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: .4em;
-        padding: .65rem;
-        border: 1px solid #a7ae95;
-        border-radius: .4rem;
-        background: #263327;
-        font-size: .8rem;
-    }
-    .workbench-links a:hover,
-    .workbench-links a:focus-visible {
-        background: #fff3d7;
-        color: #263327;
-    }
-    @media (max-width: 375px) {
-        .workbench-links { grid-template-columns: 1fr; }
     }
     @media (min-width: 1024px) {
         .workbench { flex: 0 0 42%; }
@@ -444,16 +419,6 @@
                         <rect x="168" y="104" width="12" height="14" rx="3" fill="#f4d99b" class="eye-blink"/>
                     </g>
                 </svg>
-                <div class="workbench-links font-mono">
-                    <a href="{% url 'web-development' %}">
-                        <span data-i18n data-en="Web development" data-sv="Webbutveckling">Web development</span>
-                        <span aria-hidden="true">&nearr;</span>
-                    </a>
-                    <a href="{% url 'app-development' %}">
-                        <span data-i18n data-en="App development" data-sv="Apputveckling">App development</span>
-                        <span aria-hidden="true">&nearr;</span>
-                    </a>
-                </div>
             </div>
 
         </div>
@@ -583,6 +548,7 @@
 {% endif %}
 </div>
 
+{% include 'agency/about_content.html' %}
 <script>
     (function () {
         var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

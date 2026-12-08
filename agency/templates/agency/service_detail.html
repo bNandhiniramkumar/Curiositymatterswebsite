@@ -52,7 +52,7 @@
     }
 </style>
 <section class="service-detail max-w-3xl mx-auto px-4 py-8">
-    <a class="font-semibold" href="{% url 'services' %}" data-i18n data-en="Back to services" data-sv="Tillbaka till tjänster">Back to services</a>
+    <a class="font-semibold" href="{% url 'services' %}"><span aria-hidden="true">&larr;</span> <span data-i18n data-en="Back to services" data-sv="Tillbaka till tjänster">Back to services</span></a>
     {% block service_content %}{% endblock %}
 </section>
 {% endblock %}
