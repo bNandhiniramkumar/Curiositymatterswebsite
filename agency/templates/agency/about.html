@@ -85,7 +85,6 @@
 
     {% endif %}
 
-    {% if team %}
     <!-- Meet the Team Section -->
     <div class="text-center mb-10 sm:mb-16 px-4 sm:px-6 reveal">
         <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#3d362d] mb-3 sm:mb-4"
@@ -97,6 +96,11 @@
 
     <!-- Team Members Grid (Responsive & Dynamic) -->
     <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-y-10 sm:gap-y-16 gap-x-6 sm:gap-x-8 max-w-5xl mx-auto text-center px-4 sm:px-6">
+        <div class="team-card reveal flex flex-col items-center justify-center min-w-0">
+            <div class="avatar-ring w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-2xl sm:text-3xl font-serif mb-4 sm:mb-6 bg-[#e8e2d4] text-[#3d362d] shrink-0" aria-hidden="true"></div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#3d362d] mb-2">Vivek Kumaar</h3>
+            <p class="text-[#4c4238]" data-i18n data-en="Owner and CEO" data-sv="Ägare och vd">Owner and CEO</p>
+        </div>
         {% for member in team %}
         <div class="team-card reveal flex flex-col items-center group min-w-0" >
             <div class="avatar-ring w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-2xl sm:text-3xl font-serif mb-4 sm:mb-6 bg-[#e8e2d4] text-[#3d362d] shrink-0">
@@ -107,7 +111,6 @@
         </div>
         {% endfor %}
     </div>
-    {% endif %}
 </div>
 
 <script>
