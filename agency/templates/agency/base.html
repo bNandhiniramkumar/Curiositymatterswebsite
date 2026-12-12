@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{% block meta_description %}Curiosity Tech Matters builds websites and Android apps for small businesses and training institutes, and teaches hands-on workshops in web and app development.{% endblock %}">
     <title>Curiosity Tech Matters | Premium Design Studio</title>
-    <link rel="icon" type="image/png" sizes="64x64" href="{% static 'agency/img/favicon.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'agency/img/curiositylogo-circle.png' %}?v=2">
 
     <!-- Fonts: Fraunces for editorial serif display, Work Sans for body, JetBrains Mono for the dev/code accents -->
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,7 +72,16 @@
         @media (min-width: 1024px) { .header-logo { width: 4.5rem; } }
         .site-header { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--beige); }
         main, footer { position: relative; z-index: 1; }
-        #nav-menu.absolute { max-width: calc(100vw - 3rem); }
+        @media (max-width: 767px) {
+            #nav-menu.absolute {
+                top: calc(100% + .5rem);
+                max-width: none;
+                margin-inline: 0;
+            }
+            #nav-menu.absolute > * {
+                margin: 0;
+            }
+        }
     </style>
 </head>
 
