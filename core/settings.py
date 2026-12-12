@@ -69,6 +69,15 @@ DATABASES = {
     }
 }
 
+if database_url := os.environ.get("DATABASE_URL"):
+    import dj_database_url
+
+    DATABASES["default"] = dj_database_url.parse(
+        database_url,
+        conn_max_age=60,
+        conn_health_checks=True,
+    )
+
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
