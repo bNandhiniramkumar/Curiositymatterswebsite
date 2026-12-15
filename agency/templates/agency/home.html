@@ -280,6 +280,38 @@
         .reveal { opacity: 1; transform: none; }
         .reveal .icon-bar { transform: scaleY(1); }
     }
+    .workbench {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .workbench::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse at center, #a5bd733d, transparent 68%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .workbench::before {
+            animation: workbench-light 7s ease-in-out 1;
+        }
+        .studio-hero h1 {
+            animation: studio-headline-in 550ms ease-out both;
+        }
+        @keyframes workbench-light {
+            0% { transform: translateX(-45%); opacity: 0; }
+            40% { opacity: 1; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes studio-headline-in {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    }
+
 </style>
 
 <div class="studio-wrap">

@@ -82,6 +82,16 @@
                 margin: 0;
             }
         }
+        @media (prefers-reduced-motion: no-preference) {
+            #nav-menu a {
+                transition: color 180ms ease, translate 180ms ease;
+            }
+            #nav-menu a:hover,
+            #nav-menu a:focus-visible {
+                color: var(--copper);
+                translate: 0 -2px;
+            }
+        }
     </style>
 </head>
 

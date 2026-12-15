@@ -10,12 +10,15 @@
     @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
         .services-banner { background-attachment: fixed; }
     }
+    .service-card-image {
+        overflow: hidden;
+        border-radius: .75rem;
+    }
     .service-card-media {
+        display: block;
         width: 100%;
         aspect-ratio: 2 / 1;
         object-fit: cover;
-        border-radius: .75rem;
-        margin-bottom: 1rem;
     }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -41,15 +44,57 @@
         100% { transform: translateY(-14px) scaleY(1.2); opacity: 0; }
     }
 
-    .service-card { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; position: relative; overflow: hidden; }
-    .service-card:hover { transform: translateY(-4px); border-color: var(--caramel); box-shadow: 0 18px 38px -18px rgba(74,51,36,0.4); }
-    .service-card::after {
-        content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease;
-        background: radial-gradient(circle at 85% 15%, rgba(217,163,97,0.16), transparent 55%);
+    .service-card {
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(150deg, var(--cream) 55%, var(--beige));
+        border-color: var(--beige);
     }
-    .service-card:hover::after { opacity: 1; }
-    .icon-badge { transition: transform 0.4s ease; }
-    .service-card:hover .icon-badge { transform: scale(1.08) rotate(-3deg); }
+    .service-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        margin-top: auto;
+        padding-top: .75rem;
+        border-top: 1px solid var(--beige);
+    }
+    .service-card-arrow {
+        display: grid;
+        place-items: center;
+        flex: 0 0 2.25rem;
+        height: 2.25rem;
+        border: 1px solid var(--beige);
+        border-radius: 50%;
+        color: var(--espresso);
+        background: var(--cream);
+    }
+    .service-card:focus-visible {
+        outline: 2px solid var(--copper);
+        outline-offset: 4px;
+    }
+    .service-card:focus-visible .service-card-arrow {
+        background: var(--espresso);
+        color: var(--cream);
+    }
+    @media (hover: hover) {
+        .service-card:hover .service-card-arrow {
+            background: var(--espresso);
+            color: var(--cream);
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .service-card-media { transition: transform 450ms ease-out; }
+        .service-card-arrow {
+            transition: transform 220ms ease-out, background-color 220ms ease-out, color 220ms ease-out;
+        }
+        .service-card:focus-visible .service-card-media { transform: scale(1.05); }
+        .service-card:focus-visible .service-card-arrow { transform: translateX(3px); }
+        @media (hover: hover) {
+            .service-card:hover .service-card-media { transform: scale(1.05); }
+            .service-card:hover .service-card-arrow { transform: translateX(3px); }
+        }
+    }
     .icon-node { animation: heroPulse 2.4s ease-in-out infinite; }
     .icon-orbit { animation: ringSpin 9s linear infinite; transform-origin: 22px 22px; }
     .icon-bracket-l { animation: bracketBreatheL 2.6s ease-in-out infinite; transform-origin: 22px 22px; }
@@ -93,9 +138,6 @@
     }
 
     @media (hover: none) {
-        .service-card:hover,
-        .service-card:hover::after,
-        .service-card:hover .icon-badge,
         .step:hover .step-dot { transform: none; box-shadow: none; opacity: 0; border-color: var(--beige); }
     }
 
@@ -216,8 +258,10 @@
 
 <!-- Services Grid -->
 <div class="grid sm:grid-cols-2 gap-5 sm:gap-6 max-w-5xl mx-auto px-4">
-    <a href="{% url 'web-development' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream); transition-delay:0ms;">
-        <img src="{% static 'agency/img/web1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+    <a href="{% url 'web-development' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl">
+        <div class="service-card-image">
+            <img src="{% static 'agency/img/web1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+        </div>
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="Web development" data-sv="Webbutveckling">Web development</h3>
         <p class="mb-4 text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
@@ -225,10 +269,15 @@
            data-sv="Marknadsföringssajter, webbappar och dashboards byggda med moderna ramverk och ren kod.">
             Marketing sites, web apps, and dashboards built with modern frameworks and clean code.
         </p>
-        <span class="text-sm font-semibold font-mono" style="color:var(--caramel);">From 500kr</span>
+        <div class="service-card-footer">
+            <span class="text-sm font-semibold font-mono" style="color:var(--caramel);">From 500kr</span>
+            <span class="service-card-arrow" aria-hidden="true">&#8599;</span>
+        </div>
     </a>
-    <a href="{% url 'app-development' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream); transition-delay:120ms;">
-        <img src="{% static 'agency/img/app1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+    <a href="{% url 'app-development' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl">
+        <div class="service-card-image">
+            <img src="{% static 'agency/img/app1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+        </div>
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="App development" data-sv="Apputveckling">App development</h3>
         <p class="mb-4 text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
@@ -236,25 +285,38 @@
            data-sv="Native iOS och Android, eller plattformsoberoende appar som känns native på båda.">
             Native iOS and Android, or cross-platform apps that feel native on both.
         </p>
-        <span class="text-sm font-semibold font-mono" style="color:var(--caramel);">From 600kr</span>
+        <div class="service-card-footer">
+            <span class="text-sm font-semibold font-mono" style="color:var(--caramel);">From 600kr</span>
+            <span class="service-card-arrow" aria-hidden="true">&#8599;</span>
+        </div>
     </a>
-    <a href="{% url 'online-it-training' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream);">
-        <img src="{% static 'agency/img/it1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+    <a href="{% url 'online-it-training' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl">
+        <div class="service-card-image">
+            <img src="{% static 'agency/img/it1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+        </div>
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="Online IT Training" data-sv="IT-utbildning online">Online IT Training</h3>
-        <p class="text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
+        <p class="mb-4 text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
            data-i18n data-en="Build practical IT skills through online lessons and hands-on exercises."
            data-sv="Utveckla dina IT-kunskaper med lektioner online och praktiska övningar.">Build practical IT skills through online lessons and hands-on exercises.</p>
-        <span class="block mt-4 text-sm font-semibold font-mono" style="color:var(--caramel);" data-i18n data-en="From 499 kr" data-sv="Från 499 kr">From 499 kr</span>
+        <div class="service-card-footer">
+            <span class="text-sm font-semibold font-mono" style="color:var(--caramel);" data-i18n data-en="From 499 kr" data-sv="Från 499 kr">From 499 kr</span>
+            <span class="service-card-arrow" aria-hidden="true">&#8599;</span>
+        </div>
     </a>
-    <a href="{% url 'digital-services' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl" style="border-color:var(--beige); background:var(--cream);">
-        <img src="{% static 'agency/img/Digital1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+    <a href="{% url 'digital-services' %}" class="service-card reveal border p-6 sm:p-8 rounded-2xl">
+        <div class="service-card-image">
+            <img src="{% static 'agency/img/Digital1.jpg' %}" alt="" class="service-card-media" loading="lazy" decoding="async">
+        </div>
         <h3 class="text-lg sm:text-xl font-bold mt-3 sm:mt-4 mb-2" style="color:var(--espresso);"
             data-i18n data-en="Digital Services" data-sv="Digitala tjänster">Digital Services</h3>
-        <p class="text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
+        <p class="mb-4 text-sm sm:text-base" style="color:var(--coffee); opacity:0.85;"
            data-i18n data-en="Get help choosing and connecting the digital tools your business uses every day."
            data-sv="Få hjälp att välja och koppla ihop de digitala verktyg som ditt företag använder varje dag.">Get help choosing and connecting the digital tools your business uses every day.</p>
-        <span class="block mt-4 text-sm font-semibold font-mono" style="color:var(--caramel);" data-i18n data-en="From 299 kr" data-sv="Från 299 kr">From 299 kr</span>
+        <div class="service-card-footer">
+            <span class="text-sm font-semibold font-mono" style="color:var(--caramel);" data-i18n data-en="From 299 kr" data-sv="Från 299 kr">From 299 kr</span>
+            <span class="service-card-arrow" aria-hidden="true">&#8599;</span>
+        </div>
     </a>
 </div>
 
